@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HeartNotes — Write What You Feel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink-light: #ffe3ec;
+      --pink: #ffc1cc;
+      --rose: #ffb3c6;
+      --cream: #fff8f0;
+      --text: #663b4a;
+      --muted: #b77b86;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, var(--pink-light), var(--rose));
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .container {
+      background: var(--cream);
+      border-radius: 24px;
+      max-width: 960px;
+      width: 100%;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: all 0.3s ease;
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    header {
+      background: var(--pink);
+      padding: 25px;
+      text-align: center;
+      border-bottom: 3px solid var(--rose);
+    }
+
+    header h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 42px;
+      margin: 0;
+    }
+
+    header p {
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      background: var(--cream);
+      padding: 12px 10px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #f1d1da;
+    }
+
+    nav button {
+      border: none;
+      background: var(--pink-light);
+      padding: 8px 16px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    nav button:hover {
+      background: var(--rose);
+      transform: translateY(-2px);
+    }
+
+    #logoutBtn {
+      background: var(--muted);
+      color: white;
+    }
+
+    #logoutBtn:hover {
+      background: var(--text);
+    }
+
+    main {
+      padding: 28px;
+      background: #fffdfb;
+    }
+
+    h2 {
+      font-family: 'Dancing Script', cursive;
+      color: var(--text);
+      font-size: 32px;
+      margin-top: 0;
+    }
+
+    section {
+      display: none;
+      animation: fadeIn 0.6s ease;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    textarea, input[type=text], input[type=password] {
+      width: 100%;
+      border-radius: var(--radius);
+      border: 1px solid #f5c5cf;
+      padding: 12px;
+      font-family: 'Poppins', sans-serif;
+      resize: none;
+      margin-bottom: 12px;
+      background: #fff6f8;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    textarea:focus, input:focus {
+      outline: none;
+      border-color: var(--rose);
+      box-shadow: 0 0 6px rgba(255, 170, 185, 0.6);
+    }
+
+    button {
+      border: none;
+      padding: 10px 18px;
+      border-radius: var(--radius);
+      background: var(--pink);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background: var(--rose);
+      transform: scale(1.05);
+    }
+
+    .post-card {
+      background: var(--pink-light);
+      padding: 15px 18px;
+      border-radius: var(--radius);
+      margin-bottom: 15px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s ease;
+    }
+
+    .post-card:hover {
+      transform: scale(1.01);
+    }
+
+    footer {
+      background: var(--pink);
+      text-align: center;
+      padding: 14px;
+      font-size: 15px;
+      color: var(--text);
+      border-top: 2px solid var(--rose);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>HeartNotes</h1>
+      <p>Write what you feel — private or public</p>
+    </header>
+
+    <nav>
+      <button onclick="showSection('login')">Login</button>
+      <button onclick="showSection('home')">Home</button>
+      <button onclick="showSection('write')">Write a Post</button>
+      <button onclick="showSection('wall')">Feelings Wall</button>
+      <button onclick="showSection('journal')">My Journal</button>
+      <button onclick="showSection('about')">About</button>
+      <button id="logoutBtn" onclick="logout()">Logout</button>
+    </nav>
+
+    <main>
+      <section id="login" class="active">
+        <h2>Login / Sign Up 💖</h2>
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="login()">Login / Register</button>
+        <p id="loginMessage"></p>
+      </section>
+
+      <section id="home">
+        <h2>Welcome to HeartNotes 🌸</h2>
+        <p>A gentle pink space to express your feelings, keep them private, or share anonymously.</p>
+        <p id="welcomeUser"></p>
+      </section>
+
+      <section id="write">
+        <h2>Write a Post 💌</h2>
+        <textarea id="postText" placeholder="Write your feelings here..."></textarea>
+        <div>
+          <label><input type="radio" name="privacy" value="private" checked> Private</label>
+          <label><input type="radio" name="privacy" value="public"> Public</label>
+          <button onclick="savePost()">Save</button>
+        </div>
+      </section>
+
+      <section id="wall">
+        <h2>Feelings Wall 🌺</h2>
+        <div id="publicPosts"></div>
+      </section>
+
+      <section id="journal">
+        <h2>My Journal 📔</h2>
+        <div id="privatePosts"></div>
+      </section>
+
+      <section id="about">
+        <h2>About / Support 🌷</h2>
+        <p>HeartNotes is a safe and warm place for everyone to express themselves freely and kindly.</p>
+      </section>
+    </main>
+
+    <footer>
+      Very cutesy very demure and very yours&lt;3 • Pink Coquette Theme
+    </footer>
+  </div>
+
+  <script>
+    let currentUser = null;
+
+    function showSection(id) {
+      document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function login() {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      if (!username || !password) {
+        document.getElementById('loginMessage').innerText = 'Please enter both username and password!';
+        return;
+      }
+
+      let users = JSON.parse(localStorage.getItem('users') || '{}');
+
+      if (users[username] && users[username].password !== password) {
+        document.getElementById('loginMessage').innerText = 'Wrong password!';
+        return;
+      }
+
+      if (!users[username]) {
+        users[username] = { password, privatePosts: [], publicPosts: [] };
+        document.getElementById('loginMessage').innerText = 'Account created!';
+      } else {
+        document.getElementById('loginMessage').innerText = 'Welcome back!';
+      }
+
+      localStorage.setItem('users', JSON.stringify(users));
+      currentUser = username;
+      document.getElementById('welcomeUser').innerText = `Logged in as: ${username}`;
+      document.getElementById('logoutBtn').style.display = 'inline-block';
+      showSection('home');
+      renderPosts('publicPosts', 'publicPosts');
+      renderPosts('privatePosts', 'privatePosts');
+    }
+
+    function logout() {
+      currentUser = null;
+      document.getElementById('welcomeUser').innerText = '';
+      document.getElementById('logoutBtn').style.display = 'none';
+      alert('Logged out 💔');
+      showSection('login');
+    }
+
+    function savePost() {
+      if (!currentUser) return alert('Please login first!');
+      const text = document.getElementById('postText').value.trim();
+      if (!text) return alert('Write something first!');
+      const privacy = document.querySelector('input[name="privacy"]:checked').value;
+      const post = { text, date: new Date().toLocaleString(), user: currentUser };
+
+      let users = JSON.parse(localStorage.getItem('users') || '{}');
+
+      if (privacy === 'public') {
+        const allPublic = JSON.parse(localStorage.getItem('allPublicPosts') || '[]');
+        allPublic.push(post);
+        localStorage.setItem('allPublicPosts', JSON.stringify(allPublic));
+      } else {
+        users[currentUser].privatePosts.push(post);
+        localStorage.setItem('users', JSON.stringify(users));
+      }
+
+      document.getElementById('postText').value = '';
+      alert('Post saved! 💌');
+      renderPosts('allPublicPosts', 'publicPosts');
+      renderPosts('users', 'privatePosts');
+    }
+
+    function renderPosts(storageKey, elementId) {
+      const container = document.getElementById(elementId);
+      container.innerHTML = '';
+
+      if (storageKey === 'users') {
+        let users = JSON.parse(localStorage.getItem('users') || '{}');
+        if (currentUser && users[currentUser]) {
+          const posts = users[currentUser].privatePosts.slice().reverse();
+          posts.forEach(p => {
+            const div = document.createElement('div');
+            div.className = 'post-card';
+            div.innerHTML = `<p>${p.text}</p><small>${p.date}</small>`;
+            container.appendChild(div);
+          });
+        }
+      } else {
+        const posts = JSON.parse(localStorage.getItem(storageKey) || '[]').reverse();
+        posts.forEach(p => {
+          const div = document.createElement('div');
+          div.className = 'post-card';
+          div.innerHTML = `<strong>@${p.user}</strong><p>${p.text}</p><small>${p.date}</small>`;
+          container.appendChild(div);
+        });
+      }
+    }
+
+    renderPosts('allPublicPosts', 'publicPosts');
+  </script>
+</body>
+</html>
